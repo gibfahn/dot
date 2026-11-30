@@ -211,7 +211,17 @@ zle -N _gib_fzfz_cd
 # Use the latest development version of up instead of latest release (in interactive shells).
 up() {
   if command -v cargo >/dev/null; then
-    genv -C $HOME/code/github.com/gibfahn/up/ cargo run -- $@
+    local up_dir=$HOME/code/github.com/gibfahn/up git_common_dir worktree_dir
+    # If we're in a worktree of the up repo, use that checkout instead.
+    if git_common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) &&
+      [[ $git_common_dir -ef $up_dir/.git ]]; then
+      worktree_dir=$(git rev-parse --show-toplevel)
+      if ! [[ $worktree_dir -ef $up_dir ]]; then
+        echo >&2 "Using up worktree: $worktree_dir"
+        up_dir=$worktree_dir
+      fi
+    fi
+    genv -C $up_dir cargo run -- $@
   else
     command up $@
   fi
