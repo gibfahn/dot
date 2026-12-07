@@ -234,7 +234,7 @@ local hyperModeAppMappings = {
   { key = "b", app = "Safari", mods = { "shift" } },
   { key = "c", app = "Slack" },
   { key = "c", app = "Slack Web", mods = { "shift" } },
-  { key = "-", app = "cmux" },
+  { key = "-", app = "Rex" },
   { key = "f", app = "Firefox" },
   { key = "k", app = "Calendar" },
   { key = "m", app = "Mail" },

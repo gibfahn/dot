@@ -639,6 +639,12 @@ data:
       # Free up ⌘-h by remapping "Hide Ghostty" to something obscure.
       "Hide Ghostty": '~^$\U00a7'
 
+  # Rex terminal
+  com.superlogical.rex:
+    NSUserKeyEquivalents:
+      # Free up ⌘-h by remapping "Hide Rex" to something obscure.
+      "Hide Rex": '~^$\U00a7'
+
   # https://maccy.app
   org.p0deje.Maccy:
     # Add a clipboard
@@ -686,6 +692,8 @@ data:
     com.apple.custommenu.apps:
       - com.apple.mail
       - com.mitchellh.ghostty
+      - com.cmuxterm.app
+      - com.superlogical.rex
       - ... # Preserve existing entries.
 
   # An Apple mouse plugged directly in to the machine.

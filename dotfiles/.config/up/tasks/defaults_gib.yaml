@@ -55,6 +55,21 @@ data:
     # Don’t animate opening applications from the Dock
     # launchanim: false
 
+  # https://www.superlogical.com/rex
+  com.superlogical.rex:
+    # Put the tabs on the left.
+    Workspace.tabStyle: vertical
+    # Darkest builtin theme I can find.
+    Workspace.darkThemeID: static-noir
+    # Option key sends alt for shortcuts in the terminal
+    Workspace.terminalOptionKeyBehavior: actsAsAlt
+    # Enable smooth scrolling
+    Workspace.terminalSmoothScrolling: true
+    # Font size 13.0
+    Workspace.terminalFontPointSize: 15.0
+    # Use the title I set myself in the shell prompt
+    Workspace.prefersGeneratedTitles: false
+
   com.apple.ActivityMonitor:
     # Show all processes in Activity Monitor
     ShowCategory: 0
