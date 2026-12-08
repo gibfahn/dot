@@ -28,3 +28,6 @@ rex.bind("shift+cmd+h", "pane.focus_previous")
 rex.bind("shift+cmd+i", "pane.focus_next")
 rex.bind("cmd+d", "pane.split", { direction = "right" })
 rex.bind("shift+cmd+d", "pane.split", { direction = "down" })
+-- Swap Rex's defaults: cmd+enter zooms, shift+cmd+enter splits best fit.
+rex.bind("cmd+enter", "pane.zoom")
+rex.bind("shift+cmd+enter", "pane.split.auto")
