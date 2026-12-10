@@ -120,7 +120,7 @@
   # diff of staged and unstaged..
   d   = "!git diff \"${@:-HEAD}\" #"
   # Open files changed since last commit in editor.
-  de  = "!git diff --name-only \"${@:-HEAD}\" | tr '\\n' '\\0' | xargs -0 $VISUAL #"
+  de  = "!git diff --name-only \"${@:-HEAD}\" | tr '\\n' '\\0' | xargs -0 env -u GIT_DIR $VISUAL #"
   dni  = diff --no-index
   # Interactively show files in $@, one line per file.
   di = "!set -x; git diff --color=always --stat=1000 --format=\"\" \"${@:-@}\" \
@@ -191,7 +191,7 @@
   # Get commit this branch forked from.
   mb  = "!git merge-base ${1:-main} ${2:-HEAD} ${@:2} #"
   # Open merge conflicts in editor.
-  mc  = "!git diff --name-only --diff-filter=U | tr '\\n' '\\0' | xargs -0 $VISUAL -c '/^\\(|||||||\\|=======\\|>>>>>>>\\|<<<<<<<\\)'"
+  mc  = "!git diff --name-only --diff-filter=U | tr '\\n' '\\0' | xargs -0 env -u GIT_DIR $VISUAL -c '/^\\(|||||||\\|=======\\|>>>>>>>\\|<<<<<<<\\)'"
   # Update branch from other commit (default upstream) as long as other commit has HEAD as an ancestor.
   mf  = "!git merge --ff-only $@ \
          && git submodule update --recursive --init #"
@@ -281,9 +281,9 @@
   ss  = status --short --branch
   sh  = show
   # Open files changed in last commit in editor.
-  she = "!git show --pretty="" --name-only $@ | tr '\\n' '\\0' | xargs -0 $VISUAL #"
+  she = "!git show --pretty="" --name-only $@ | tr '\\n' '\\0' | xargs -0 env -u GIT_DIR $VISUAL #"
   # Combines `g de` and `g she` files in editor.
-  shde = "!{ git show --pretty="" --name-only; git diff HEAD --name-only; } | sort | uniq | tr '\\n' '\\0' | xargs -0 $VISUAL #"
+  shde = "!{ git show --pretty="" --name-only; git diff HEAD --name-only; } | sort | uniq | tr '\\n' '\\0' | xargs -0 env -u GIT_DIR $VISUAL #"
   # Show names of files changed only.
   shn = show --pretty="" --name-only
   # Interactively show files in $@, one line per file.
