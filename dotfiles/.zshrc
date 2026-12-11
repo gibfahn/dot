@@ -311,6 +311,9 @@ bindkey -M viins '^W' backward-kill-word   # Ctrl-w: delete the current line (no
 
 # }}} Early Keybindings
 
+# Machine-specific config that must run before the first prompt, after the zle widgets above.
+[[ -e $XDG_CONFIG_HOME/zsh/early/apple.zsh ]] && source $XDG_CONFIG_HOME/zsh/early/apple.zsh
+
 # # Enable zsh startup profiling 2/2, see helpers/sort_timings.zsh
 # unsetopt XTRACE
 # exec 2>&3 3>&-
