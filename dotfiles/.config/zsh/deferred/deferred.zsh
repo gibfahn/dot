@@ -2,7 +2,7 @@
 
 export BAT_THEME="TwoDark" # Set the default theme for bat and delta.
 export FZF_ALT_C_COMMAND='fd --type d --hidden --no-ignore --follow --exclude .git'
-export FZF_CTRL_R_OPTS="--height=100% --preview-window=down:30%:noborder --preview 'file-preview - --language=zsh -- <<<\$(echo {2..})', --bind='ctrl-y:execute(${aliases[cpy]} <<< {2..})'"
+export FZF_CTRL_R_OPTS="--height=100% --preview-window=down:30%:noborder --preview 'file-preview - --language=zsh -- <<<\$(echo {2..})' --bind='ctrl-y:execute(printf %s {2..} | ${aliases[cpy]})'"
 export FZF_CTRL_T_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_CTRL_T_OPTS="--height=100% --preview-window=right:60%:noborder"
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git' # Use fd for fuzzy finding if available.
@@ -28,7 +28,7 @@ ctrl-a:toggle-all,\
 ctrl-o:execute(\$VISUAL {} </dev/tty >/dev/tty),\
 ctrl-p:toggle-preview,\
 ctrl-s:toggle-sort,\
-ctrl-y:execute(${aliases[cpy]} <<< {})\
+ctrl-y:execute(printf %s {} | ${aliases[cpy]})\
 '"
 
 _LESS=(
@@ -79,9 +79,9 @@ alias cp="cp -v" # Print out what moves we're doing.
 alias rm="rm -v" # Print out what deletes we're doing.
 
 # Copy last command.
-alias clc="fc -ln -1 | sed -e 's/\\\\n/\\n/g' -e 's/\\\\t/\\t/g' | ${=aliases[cpy]}" # "
+clc() { printf '%s' "$(fc -ln -1 | sed -e 's/\\n/\n/g' -e 's/\\t/\t/g')" | ${=aliases[cpy]}; }
 # Run last command and copy the command and its output.
-cr() { local a=$(r 2>&1); ${=aliases[cpy]} <<<"❯ $a"; }
+cr() { local a=$(r 2>&1); printf '%s' "❯ $a" | ${=aliases[cpy]}; }
 
 # Convert between config formats, e.g. "yaml_to_json t.yml | jq ."
 alias csv_to_json="python3 -c 'import csv, json, sys; json.dump([row for row in csv.reader(sys.stdin)], sys.stdout, indent=2)'"
@@ -302,7 +302,7 @@ pth() { # Returns absolute path to each file or dir arg (defaulting to current d
 }
 
 pc() { # Copy path to provided args
-  pth $@ | "${aliases[cpy]}"
+  printf '%s' "$(pth "$@")" | ${=aliases[cpy]}
 }
 
 # Remove trailing whitespace from all files in the current directory.
@@ -387,7 +387,7 @@ tabs_to_spaces() {
 url_text_fragment() {
   local url
   url="${1}#:~:text=$(url_encode "$2")"
-  cpy <<<$url
+  printf '%s' "$url" | cpy
   echo $url
 }
 
