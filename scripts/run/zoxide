@@ -22,10 +22,22 @@ to_add=(
 # Don't increment the score if already present.
 zoxide add --score 0.0 "${to_add[@]}"
 
-# Worktrees should always rank below the main repo checkout, so reset any that gained a score
-# (zoxide can't lower a score in place, so remove and re-add).
-worktrees=(${(f)"$(zoxide query --list --score | awk -v prefix="$HOME/code/worktrees/" '$1 > 0 { sub(/^ *[0-9.]+ /, ""); if (index($0, prefix) == 1) print }')"})
-if (( ${#worktrees} )); then
-  zoxide remove "${worktrees[@]}"
-  zoxide add --score 0.0 "${worktrees[@]}"
+# Under ~/code/worktrees/ only keep actual worktree roots (dirs with a `.git` file), and reset
+# any that gained a score so they always rank below the main repo checkout (zoxide can't lower
+# a score in place, so remove and re-add).
+prune=() reset=()
+while IFS= read -r line; do
+  score=${${line## #}%% *} dir=${line#*[0-9] }
+  [[ $dir == ~/code/worktrees/* ]] || continue
+  if [[ ! -e $dir/.git ]]; then
+    prune+=("$dir")
+  elif (( score > 0 )); then
+    reset+=("$dir")
+  fi
+done < <(zoxide query --list --score)
+if (( ${#prune} + ${#reset} )); then
+  zoxide remove "${prune[@]}" "${reset[@]}"
+fi
+if (( ${#reset} )); then
+  zoxide add --score 0.0 "${reset[@]}"
 fi
