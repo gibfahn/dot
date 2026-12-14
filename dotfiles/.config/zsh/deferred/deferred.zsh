@@ -231,12 +231,22 @@ gswp() {
   dir=$(git fp --worktree "$@") && cd "$dir"
 }
 
-# Remove a worktree (default: the current one), cd to the main worktree if the current directory was removed.
+# Remove a worktree (default: the current one) and its branch, cd to the main worktree if the
+# current directory was removed.
+# The branch is force-deleted only if its tip is on a remote-tracking ref (so squash-merged PR
+# branches go away), otherwise only if it's merged, as the worktree's HEAD reflog is gone too.
 gwr() {
-  local main_dir
+  local main_dir branch
   main_dir=$(git worktree list --porcelain | sed -n '1s/^worktree //p') || return
+  branch=$(git -C "${1:-$PWD}" branch --show-current) || return
   git wr "$@" || return
   [[ -d $PWD ]] || cd "$main_dir"
+  [[ -n $branch ]] || return 0
+  if [[ -n $(git -C "$main_dir" for-each-ref --contains "refs/heads/$branch" refs/remotes) ]]; then
+    git -C "$main_dir" branch -D "$branch"
+  else
+    git -C "$main_dir" branch -d "$branch"
+  fi
 }
 
 # Set up things I commonly need when sshing into a machine.
