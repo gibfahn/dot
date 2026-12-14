@@ -40,6 +40,4 @@ env:
   # Used to backup zsh history.
   ZSH_CLOUD_HISTFILE: "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Fahns/Gib/zsh/history"
   # Desktop and Lockscreen background.
-  MAC_DESKTOP_BACKGROUND: "$HOME/Pictures/desktop.png"
-  # If local file not present, download from this iCloud path.
-  MAC_CLOUD_DESKTOP_BACKGROUND: "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Fahns/Pictures/desktop.png"
+  MAC_DESKTOP_BACKGROUND: "/System/Library/Desktop Pictures/Solid Colors/Black.png"
