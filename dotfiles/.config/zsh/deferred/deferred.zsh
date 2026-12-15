@@ -603,6 +603,10 @@ zle -N gib-yank-all
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'm:{[:lower:][:upper:]}={[:upper:][:lower:]} r:|[.,_-]=*'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}" # Use LS_COLORS in file completion menu.
 zstyle ':completion:*:*:*:*:*' menu "select" # Make the completion selection menu a proper menu.
+zstyle ':completion:*:*:make:argument-rest:*' tag-order targets - # Only complete make targets, not files or variables.
+# Same for zsh <5.9.2 (e.g. macOS /bin/zsh), whose _make leaves the argument context field empty.
+# That context is also used by _arguments itself, so allow its tags (options, -f/-C args, files).
+zstyle ':completion:*:*:make::*' tag-order 'targets argument-rest options option-f-1 option-C-1 globbed-files directories all-files' -
 
 # Use caching so that commands like apt and dpkg complete are useable
 zstyle ':completion::complete:*' use-cache 1
