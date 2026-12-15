@@ -46,7 +46,6 @@ brew "zsh"                               # Nicer interactive shell.
 cask "google-chrome"                     # You probably want/have Chrome.
 cask "keyboard-cleaner"                  # Block all keystrokes except ⌘-q so you can wipe your keyboard.
 cask "spotify"                           # Music.
-cask "time-out"                          # Reminds you to take breaks.
 cask "wechat"                            # Chinese chat client.
 cask "whatsapp"                          # Whatsapp client.
 cask "workflowy"                         # Infinitely nested bullet point list app.
