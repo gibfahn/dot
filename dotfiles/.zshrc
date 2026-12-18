@@ -68,8 +68,6 @@ path=(
   $HOME/.cargo/bin             # Rust packages.
   $HOME/.local/share/mise/shims  # Mise shims
 
-  ${XDG_DATA_HOME}/bob/nvim-bin # Bob nvim manager nvim directory, comes before brew.
-
   ${brew_prefix:+$brew_prefix/opt/ruby/bin}           # Brew ruby.
   ${brew_prefix:+$brew_prefix/lib/ruby/gems/*/bin(N)} # Add ruby or skip.
   ${brew_prefix:+$brew_prefix/bin}                    # Alternate brew install location.

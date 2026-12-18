@@ -75,7 +75,9 @@ cleanup::remove \
   ~/.config/ccache.config \
   ~/.config/zsh/.zcompdump*(N) \
   ~/.local/share/atom \
-  ~/.local/share/helm
+  ~/.local/share/bob \
+  ~/.local/share/helm \
+  ~/Library/Application\ Support/bob
 
 if [[ -z $work_done ]]; then
   exit "$UP_EXIT_CODE_SKIPPED"
