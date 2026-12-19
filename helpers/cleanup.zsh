@@ -100,3 +100,57 @@ cleanup::remove_dead_links() {
       done
     done
 }
+
+# Uninstall Homebrew formulae (or casks with --cask) that were removed from the Brewfiles.
+# Formulae are only uninstalled if installed on request and not required by any other installed
+# formula. Tap-qualified formula names (e.g. apple/gib/pkl-lsp) only match if installed from that
+# tap.
+# Usage: cleanup::brew_uninstall [--cask] <name>...
+cleanup::brew_uninstall() {
+  local is_cask=
+  if [[ ${1:-} == --cask ]]; then
+    is_cask=true
+    shift
+  fi
+
+  local brew_bin=${commands[brew]:-}
+  if [[ -z $brew_bin && -x /opt/homebrew/bin/brew ]]; then
+    brew_bin=/opt/homebrew/bin/brew
+  fi
+  [[ -x $brew_bin ]] || return 0
+
+  local brew_prefix=${brew_bin:h:h}
+  local pkg name tap installed=() receipts=()
+  if [[ -n $is_cask ]]; then
+    for pkg in "$@"; do
+      name=${pkg:t}
+      # Ignore symlinks (Homebrew creates those for renamed casks).
+      [[ -d $brew_prefix/Caskroom/$name && ! -L $brew_prefix/Caskroom/$name ]] || continue
+      installed+=($name)
+    done
+    (( ${#installed} )) || return 0
+    work_done=true
+    HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ASK=1 \
+      $brew_bin uninstall --cask $installed
+  else
+    for pkg in "$@"; do
+      name=${pkg:t}
+      [[ -d $brew_prefix/Cellar/$name && ! -L $brew_prefix/Cellar/$name ]] || continue
+      receipts=($brew_prefix/Cellar/$name/*/INSTALL_RECEIPT.json(N))
+      (( ${#receipts} )) || continue
+      # Only uninstall formulae installed on request, not transitive dependencies.
+      grep -q '"installed_on_request": *true' $receipts || continue
+      if [[ $pkg == */*/* ]]; then
+        tap=${pkg:h}
+        grep -q "\"tap\": *\"$tap\"" $receipts || continue
+      fi
+      # Skip if another installed formula depends on it.
+      [[ -z $(HOMEBREW_NO_AUTO_UPDATE=1 $brew_bin uses --installed $name 2>/dev/null || true) ]] || continue
+      installed+=($name)
+    done
+    (( ${#installed} )) || return 0
+    work_done=true
+    HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ASK=1 \
+      $brew_bin uninstall --formula $installed
+  fi
+}

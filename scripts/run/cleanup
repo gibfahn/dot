@@ -79,6 +79,65 @@ cleanup::remove \
   ~/.local/share/helm \
   ~/Library/Application\ Support/bob
 
+cleanup::brew_uninstall \
+  asciinema \
+  bandwhich \
+  bash-completion \
+  bob \
+  broot \
+  ccache \
+  certbot \
+  dockutil \
+  entr \
+  exercism \
+  gdub \
+  gng \
+  gnutls \
+  httpie \
+  hub \
+  ipython \
+  macos-trash \
+  ninja \
+  pipx \
+  postgresql \
+  pv \
+  pyenv \
+  python2 \
+  redis \
+  rmtrash \
+  ruby-build \
+  sd \
+  sheldon \
+  speedtest-cli \
+  terminal-notifier \
+  tmux \
+  volta
+
+cleanup::brew_uninstall --cask \
+  adoptopenjdk8 \
+  arc \
+  caprine \
+  copyq \
+  docker-desktop \
+  firefox-nightly \
+  font-sauce-code-pro-nerd-font \
+  gimp \
+  hyperswitch \
+  intel-power-gadget \
+  intellij-idea-ce \
+  karabiner-elements \
+  macwhisper \
+  meld \
+  messenger \
+  rectangle \
+  slack-beta \
+  sogouinput \
+  spectacle \
+  stay \
+  time-out \
+  trailer \
+  vimr
+
 if [[ -z $work_done ]]; then
   exit "$UP_EXIT_CODE_SKIPPED"
 fi
